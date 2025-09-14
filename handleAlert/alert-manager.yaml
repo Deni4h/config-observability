@@ -1,0 +1,19 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: 'telegram-notifier'
+
+receivers:
+  - name: 'telegram-notifier'
+    telegram_configs:
+      - api_url: 'https://api.telegram.org'
+        bot_token: '8471336411:AAFKK01z61SfJj1ojeLQpXyDPs8pswCWrME'   # Token dari BotFather
+        chat_id: 7238371344                                      # Chat ID kamu
+        message: |
+          🔴 *Alert* 
+          Status: {{ .Status }}
+          Alert: {{ .CommonLabels.alertname }}
+          Instance: {{ .CommonLabels.instance }}
+          Severity: {{ .CommonLabels.severity }}
+          Description: {{ .CommonAnnotations.description }}
